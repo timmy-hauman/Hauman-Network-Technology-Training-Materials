@@ -951,6 +951,25 @@
                 box-shadow: 0 16px 36px rgba(30, 34, 53, 0.12);
             }
         }
+        /* LOG-SEC 產品連結:淺底細框,不搶資安NEWS 的焦點 */
+        .product-link {
+            display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+            border: 1px solid #d5e6ee; border-left: 3px solid var(--accent-cyan); border-radius: 8px;
+            background: #f4fafc; color: var(--text-primary); text-decoration: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .product-link:hover, .product-link:focus-visible { border-color: var(--accent-cyan); box-shadow: 0 4px 14px rgba(8, 145, 178, 0.16); }
+        .product-text { display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.4; }
+        .product-text strong { font-size: 0.95rem; font-weight: 700; }
+        .product-text small { font-size: 0.75rem; color: var(--text-secondary); }
+        .product-go { flex: none; color: var(--accent-cyan); font-weight: 700; }
+        .product-side { order: -1; flex-shrink: 0; margin-bottom: 14px; }
+        .product-mobile { display: none; }
+        @media (min-width: 821px) { .sidebar .tools-menu { margin-bottom: 6px; } }
+        @media (max-width: 820px) {
+            .product-side { display: none; }
+            .product-mobile { display: flex; }
+        }
     </style>
 </head>
 <body>
@@ -1014,10 +1033,20 @@
                     <span class="news-text"><strong>資安NEWS</strong><small>最新資安影音快報</small></span>
                     <span class="yt" aria-hidden="true">▶</span>
                 </a>
+                <!-- LOG-SEC 產品網站:桌機放在實用工具下方 -->
+                <a href="https://log-sec.timmy.tw/" class="product-link product-side" target="_blank" rel="noopener" aria-label="LOG-SEC 誌密資安戰情助手(另開新視窗)">
+                    <span class="product-text"><strong>LOG-SEC 誌密</strong><small>用中文問防火牆日誌的資安戰情助手</small></span>
+                    <span class="product-go" aria-hidden="true">↗</span>
+                </a>
             </div>
             <h2>課程系列</h2>
             <ul class="cat-list" id="catList"></ul>
         </aside>
+        <!-- LOG-SEC 產品網站:手機版,放在課程內容上方 (不隨側欄固定在畫面上) -->
+        <a href="https://log-sec.timmy.tw/" class="product-link product-mobile" target="_blank" rel="noopener" aria-label="LOG-SEC 誌密資安戰情助手(另開新視窗)">
+            <span class="product-text"><strong>LOG-SEC 誌密</strong><small>用中文問防火牆日誌的資安戰情助手</small></span>
+            <span class="product-go" aria-hidden="true">↗</span>
+        </a>
         <div id="view" aria-live="polite"></div>
     </div>
 
